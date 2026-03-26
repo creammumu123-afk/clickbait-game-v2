@@ -1,0 +1,206 @@
+:root {
+    --bg-outside: #d0e7ff;
+    --app-blue: #e3f2fd;
+    --main-blue: #3498db;
+    --dark-text: #2c3e50;
+    --success-green: #7dc97f;
+    --error-red: #f28d8d;
+    --rank-gold: #ffcc5c;
+    --highlight-orange: #ff7e5f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg-outside);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* เพิ่มส่วนพื้นหลัง ? ตกลงมา */
+.bg-symbols {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.floating-q {
+    position: absolute;
+    color: rgba(52, 152, 219, 0.15);
+    font-size: 2rem;
+    font-weight: bold;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* --- แก้ไข: ปรับ max-width ให้กว้างขึ้นเป็น 850px เพื่อให้แถบยาวได้เต็มที่ --- */
+.app-container {
+    position: relative;
+    z-index: 10;
+    width: 95%;
+    max-width: 850px; 
+    height: 90vh;
+    background-color: var(--app-blue);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border: 8px solid white;
+    overflow: hidden;
+}
+
+.screen { display: flex; flex-direction: column; height: 100%; padding: 25px; justify-content: space-between; align-items: center; }
+
+/* ============================================================ */
+/* แก้ไขใหม่: ปรับ Progress Bar ให้ยาวขึ้นอีก (วงกลมสีแดง) */
+/* ============================================================ */
+.progress-container {
+    width: 100%;
+    max-width: 800px; /* เพิ่มจาก 750px เป็น 800px เพื่อให้ยาวเกือบเต็มกรอบ */
+    margin-bottom: 20px;
+    text-align: center;
+}
+.step-indicator {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--main-blue);
+    margin-bottom: 10px;
+}
+.progress-track {
+    width: 100%;
+    height: 22px; /* เพิ่มความหนาเล็กน้อยให้ดูเด่นขึ้น */
+    background: #dde5ed;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #5da9f2);
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================ */
+/* โค้ดใหม่: ปรับแถบเฉลยให้ยาวเท่ากับปุ่ม (วงกลมสีเหลือง) */
+/* ============================================================ */
+#feedback-area {
+    width: 100%;
+    max-width: 450px; /* บังคับให้กว้างเท่ากับปุ่ม btn-main */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+#status-pill {
+    width: 100%; /* ให้ยาวเต็ม 450px */
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+#feedback-text {
+    font-size: 1rem;
+    text-align: center;
+    color: var(--dark-text);
+    width: 100%;
+}
+/* ============================================================ */
+
+.main-title { font-family: 'Itim'; font-size: 3.5rem; line-height: 1.1; text-align: center; color: var(--dark-text); width: 100%; }
+
+.hero-area { display: flex; flex-direction: column; align-items: center; flex-grow: 1; justify-content: center; width: 100%; margin-top: -20px; }
+
+.hero-image {
+    width: 220px;
+    animation: bounce 2s infinite ease-in-out;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.clickbait-desc {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    text-align: center;
+    border: 2px dashed var(--main-blue);
+    max-width: 90%;
+}
+
+.info-frame {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.highlight-text {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--highlight-orange);
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.rank-box { text-align: center; margin: 10px 0; padding: 10px; background: white; border-radius: 20px; width: 80%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.rank-label { font-size: 0.9rem; color: #777; }
+.rank-name { font-size: 1.6rem; font-weight: 800; color: var(--main-blue); margin-top: 5px; }
+
+.footer-area { width: 100%; display: flex; flex-direction: column; align-items: center; }
+#choices-area { width: 100%; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+.btn-main {
+    width: 100%; max-width: 450px; padding: 18px; border: none; border-radius: 25px;
+    font-size: 1.5rem; font-weight: 700; color: white; cursor: pointer;
+    transition: 0.2s; box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    margin-left: auto; margin-right: auto;
+}
+.btn-main:active { transform: translateY(4px); box-shadow: none; }
+
+.btn-green { background: #7dc97f; border-bottom: 6px solid #5da360; }
+.btn-blue { background: #5da9f2; border-bottom: 6px solid #3d86cc; }
+.btn-red { background: #f28d8d; border-bottom: 6px solid #d46a6a; }
+.btn-yellow { background: #ffcc5c; color: #7f6000; border-bottom: 6px solid #e6b13a; }
+.btn-next { background: #ff7e5f; border-bottom: 6px solid #e66a4e; color: #ffffff; }
+
+.main-quiz-area { flex-grow: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
+
+/* --- แก้ไข: ปรับการ์ดคำถามให้กว้างขึ้นตามกรอบ (700px) --- */
+.question-card { 
+    width: 100%; 
+    max-width: 700px; 
+    background: white; 
+    border-radius: 25px; 
+    padding: 30px; 
+    text-align: center; 
+    box-shadow: 0 8px 0 #e0e6ed; 
+    border: 4px solid var(--main-blue);
+}
+
+#question-text { font-size: 1.4rem; font-weight: 600; color: var(--dark-text); }
+
+.score-circle { width: 120px; height: 120px; background: white; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto; border: 8px solid var(--rank-gold); }
+
+.summary-list { background: rgba(255, 255, 255, 0.4); border-radius: 20px; padding: 10px; margin: 10px 0; max-height: 200px; overflow-y: auto; width: 90%; }
+.summary-item { display: flex; align-items: center; gap: 10px; background: white; padding: 10px; border-radius: 15px; margin-bottom: 8px; font-size: 0.85rem; text-align: left; }
+
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+.hidden { display: none !important; }
